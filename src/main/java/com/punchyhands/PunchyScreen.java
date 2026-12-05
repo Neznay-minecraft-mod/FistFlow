@@ -152,13 +152,13 @@ public class PunchyScreen extends Screen {
     @Override
     protected void init() {
         int cx = this.width / 2;
-        StringWidget title = new StringWidget(cx - 150, 10, 300, 12, Component.literal("Punchy Hands — настройки рук"), this.font);
-        title.alignCenter();
-        this.addRenderableWidget(title);
+        Component tt = Component.literal("FistFlow — настройки рук");
+        int tw = this.font.width(tt);
+        this.addRenderableWidget(new StringWidget(cx - tw / 2, 10, tw, 12, tt, this.font));
         String pn = (page + 1) + "/" + pages.size() + "  " + names.get(page);
-        StringWidget sub = new StringWidget(cx - 200, 26, 400, 12, Component.literal(pn), this.font);
-        sub.alignCenter();
-        this.addRenderableWidget(sub);
+        Component st = Component.literal(pn);
+        int sw = this.font.width(st);
+        this.addRenderableWidget(new StringWidget(cx - sw / 2, 26, sw, 12, st, this.font));
 
         List<Make> list = pages.get(page);
         int colW = 150;
@@ -191,6 +191,6 @@ public class PunchyScreen extends Screen {
     @Override
     public void onClose() {
         Cfg.save();
-        this.minecraft.setScreen(parent);
+        this.minecraft.setScreenAndShow(parent);
     }
 }
