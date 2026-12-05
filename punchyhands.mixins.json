@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "package": "com.punchyhands.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ItemInHandRendererMixin",
+    "OptionsScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

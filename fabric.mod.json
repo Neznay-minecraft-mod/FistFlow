@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "punchyhands",
+  "version": "${version}",
+  "name": "FistFlow",
+  "description": "Анимации рук от первого лица (аналог Punchy) + сундук отрывается от лодки при падении.",
+  "authors": ["Dima"],
+  "license": "MIT",
+  "icon": "assets/punchyhands/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.punchyhands.PunchyHands"],
+    "client": ["com.punchyhands.PunchyClient"]
+  },
+  "mixins": ["punchyhands.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": ">=26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
