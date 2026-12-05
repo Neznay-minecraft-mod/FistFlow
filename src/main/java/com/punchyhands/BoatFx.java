@@ -1,6 +1,6 @@
 package com.punchyhands;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -95,7 +95,10 @@ public final class BoatFx {
         // 2) заменить лодку с сундуком на обычную лодку
         String id = idOf(e);
         String plain = id.replace("chest_boat", "boat").replace("chest_raft", "raft");
-        EntityType<?> nt = EntityType.byString(plain).orElse(null);
+        EntityType<?> nt = null;
+        for (EntityType<?> t : BuiltInRegistries.ENTITY_TYPE) {
+            if (String.valueOf(BuiltInRegistries.ENTITY_TYPE.getKey(t)).equals(plain)) { nt = t; break; }
+        }
         if (nt != null) {
             Entity nb = nt.create(sl, EntitySpawnReason.TRIGGERED);
             if (nb != null) {
