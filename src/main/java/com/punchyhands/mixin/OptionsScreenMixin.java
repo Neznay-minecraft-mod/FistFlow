@@ -21,7 +21,7 @@ public abstract class OptionsScreenMixin extends Screen {
         int w = 110;
         int x = Math.min(this.width / 2 + 105, this.width - w - 4);
         int y = this.height - 27;
-        this.addRenderableWidget(Button.builder(Component.literal("Руки (Punchy)"),
-                b -> this.minecraft.setScreen(new PunchyScreen(this))).bounds(x, y, w, 20).build());
+        this.addRenderableWidget(Button.builder(Component.literal("Руки (FistFlow)"),
+                b -> this.minecraft.setScreenAndShow(new PunchyScreen(this))).bounds(x, y, w, 20).build());
     }
 }
